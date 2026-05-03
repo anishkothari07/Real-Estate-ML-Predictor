@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bangalore Home Price Prediction</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div class="img"></div>
+    <div class="page-shell">
+        <div class="card dashboard-card">
+            <div class="dashboard-grid">
+                <section class="panel panel-form">
+                    <div class="header">
+                        <h1>Bangalore Home Price Predictor</h1>
+                        <p>Build a smarter home buying plan with instant pricing, EMI estimates, and market reference.</p>
+                    </div>
+                    <div class="form">
+                        <div class="field">
+                            <label for="uiSqft">Area (Square Feet)</label>
+                            <input class="area" type="text" id="uiSqft" name="Squareft" value="1000" />
+                        </div>
+                        <div class="field">
+                            <label>BHK</label>
+                            <div class="switch-field">
+                                <input type="radio" id="radio-bhk-1" name="uiBHK" value="1" />
+                                <label for="radio-bhk-1">1</label>
+                                <input type="radio" id="radio-bhk-2" name="uiBHK" value="2" checked />
+                                <label for="radio-bhk-2">2</label>
+                                <input type="radio" id="radio-bhk-3" name="uiBHK" value="3" />
+                                <label for="radio-bhk-3">3</label>
+                                <input type="radio" id="radio-bhk-4" name="uiBHK" value="4" />
+                                <label for="radio-bhk-4">4</label>
+                                <input type="radio" id="radio-bhk-5" name="uiBHK" value="5" />
+                                <label for="radio-bhk-5">5</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Bath</label>
+                            <div class="switch-field">
+                                <input type="radio" id="radio-bath-1" name="uiBathrooms" value="1" />
+                                <label for="radio-bath-1">1</label>
+                                <input type="radio" id="radio-bath-2" name="uiBathrooms" value="2" checked />
+                                <label for="radio-bath-2">2</label>
+                                <input type="radio" id="radio-bath-3" name="uiBathrooms" value="3" />
+                                <label for="radio-bath-3">3</label>
+                                <input type="radio" id="radio-bath-4" name="uiBathrooms" value="4" />
+                                <label for="radio-bath-4">4</label>
+                                <input type="radio" id="radio-bath-5" name="uiBathrooms" value="5" />
+                                <label for="radio-bath-5">5</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="uiLocations">Location</label>
+                            <select class="location" id="uiLocations">
+                                <option value="" disabled selected>Choose a Location</option>
+                            </select>
+                        </div>
+                        <button class="submit" onclick="onClickedEstimatePrice()" type="button">Estimate Price</button>
+                    </div>
+                </section>
+
+                <section class="panel panel-info">
+                    <div class="info-header">
+                        <h2>Estimate Dashboard</h2>
+                        <p>View your instant valuation, affordability, and recent estimates on one screen.</p>
+                    </div>
+                    <div id="uiEstimatedPrice" class="result result-large">
+                        <div class="result-main">
+                            <h2>Your estimated price will appear here</h2>
+                        </div>
+                        <div id="uiResultMeta" class="result-meta">
+                            <div class="result-item">
+                                <span>Price / sqft</span>
+                                <strong id="uiPricePerSqft">--</strong>
+                            </div>
+                            <div class="result-item">
+                                <span>Loan EMI (80%)</span>
+                                <strong id="uiMonthlyEmi">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <span>Affordability</span>
+                            <strong id="uiAffordability">--</strong>
+                        </div>
+                        <div class="info-card">
+                            <span>Estimates run</span>
+                            <strong id="predictionCount">0</strong>
+                        </div>
+                    </div>
+                    <div class="history">
+                        <h3>Estimate timeline</h3>
+                        <ul id="historyList" class="history-list">
+                            <li>No estimates yet. Try a prediction first.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
